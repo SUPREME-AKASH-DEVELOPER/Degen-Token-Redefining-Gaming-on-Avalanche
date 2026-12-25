@@ -1,43 +1,13 @@
-require("@nomicfoundation/hardhat-toolbox");
+require("@nomicfoundation/hardhat-ethers");
+require("@nomicfoundation/hardhat-chai-matchers");
+require("dotenv").config();
 
-const FORK_FUJI = false;
-const FORK_MAINNET = false;
-let forkingData = undefined;
+// The key stays in .env, which git ignores. Without one, everything still runs on the local test chain.
+const accounts = process.env.PRIVATE_KEY ? [process.env.PRIVATE_KEY] : [];
 
-if (FORK_MAINNET) {
-  forkingData = {
-    url: "https://api.avax.network/ext/bc/C/rpcc",
-  };
-}
-if (FORK_FUJI) {
-  forkingData = {
-    url: "https://api.avax-test.network/ext/bc/C/rpc",
-  };
-}
-
-/** @type import('hardhat/config').HardhatUserConfig */
 module.exports = {
-  solidity: "0.8.18",
-  etherscan: {
-    apiKey: "your snowtrace api key here",
-  },
+  solidity: "0.8.24",
   networks: {
-    hardhat: {
-      gasPrice: 225000000000,
-      chainId: !forkingData ? 43112 : undefined, 
-      forking: forkingData,
-    },
-    fuji: {
-      url: "https://api.avax-test.network/ext/bc/C/rpc",
-      gasPrice: 225000000000,
-      chainId: 43113,
-      accounts: ["your private key here"],
-    },
-    mainnet: {
-      url: "https://api.avax.network/ext/bc/C/rpc",
-      gasPrice: 225000000000,
-      chainId: 43114,
-      accounts: ["your private key here"],
-    },
+    fuji: { url: "https://api.avax-test.network/ext/bc/C/rpc", chainId: 43113, accounts },
   },
 };
